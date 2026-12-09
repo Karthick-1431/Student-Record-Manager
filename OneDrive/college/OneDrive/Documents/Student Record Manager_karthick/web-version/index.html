@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Student Record Manager</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="brand" href="#" aria-label="Student Record Manager home">
+        <span class="brand-mark" aria-hidden="true">SR</span>
+        <span>Student Record Manager</span>
+      </a>
+      <p>Keep every student record organized in one place.</p>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="stats-grid" aria-label="Student statistics">
+      <article class="stat-card">
+        <span class="stat-label">Total Students</span>
+        <strong class="stat-value" id="total-students">0</strong>
+        <span class="stat-note">Records in your list</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Average Marks</span>
+        <strong class="stat-value" id="average-marks">0.00</strong>
+        <span class="stat-note">Across all students</span>
+      </article>
+      <article class="stat-card topper-card">
+        <span class="stat-label">Topper</span>
+        <strong class="stat-value topper-value" id="topper-name">—</strong>
+        <span class="stat-note" id="topper-marks">Add a record to see the topper</span>
+      </article>
+    </section>
+
+    <section class="panel form-panel" aria-labelledby="form-title">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">STUDENT DETAILS</span>
+          <h1 id="form-title">Add a student</h1>
+        </div>
+        <span class="heading-icon" aria-hidden="true">+</span>
+      </div>
+      <p id="form-hint" class="section-description">Enter the details below to create a student record.</p>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+
+      <form id="student-form" novalidate>
+        <div class="form-grid">
+          <label class="field">
+            <span>Student ID</span>
+            <input id="student-id" name="id" type="number" step="1" required placeholder="e.g. 101">
+          </label>
+          <label class="field">
+            <span>Full name</span>
+            <input id="student-name" name="name" type="text" required maxlength="100" placeholder="e.g. Alex Morgan">
+          </label>
+          <label class="field">
+            <span>Age</span>
+            <input id="student-age" name="age" type="number" min="1" max="100" step="1" required placeholder="1–100">
+          </label>
+          <label class="field">
+            <span>Course</span>
+            <input id="student-course" name="course" type="text" required maxlength="100" placeholder="e.g. Computer Science">
+          </label>
+          <label class="field">
+            <span>Marks</span>
+            <input id="student-marks" name="marks" type="number" min="0" max="100" step="any" required placeholder="0–100">
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="button button-primary" id="submit-button" type="submit">Add Student</button>
+          <button class="button button-secondary" id="cancel-edit" type="button" hidden>Cancel</button>
+          <span class="form-note">Names and courses cannot contain commas or line breaks to match the Java CSV format.</span>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel records-panel" aria-labelledby="records-title">
+      <div class="records-heading">
+        <div>
+          <span class="eyebrow">RECORDS</span>
+          <h2 id="records-title">Students</h2>
+        </div>
+        <div class="data-actions">
+          <button class="button button-outline" id="import-button" type="button">Import CSV</button>
+          <input id="csv-file" type="file" accept=".csv,text/csv" hidden>
+          <button class="button button-outline" id="export-button" type="button">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="table-controls">
+        <label class="search-field">
+          <span class="visually-hidden">Search by name or ID</span>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="Search by name or ID..." autocomplete="off">
+        </label>
+        <label class="sort-field">
+          <span>Sort by</span>
+          <select id="sort-select">
+            <option value="default">Default order</option>
+            <option value="marks">Marks: high to low</option>
+            <option value="name">Name: A–Z</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Name</th>
+              <th scope="col">Age</th>
+              <th scope="col">Course</th>
+              <th scope="col">Marks</th>
+              <th scope="col">Grade</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="student-table-body"></tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span id="record-count">0 students</span>
+        <span>Changes are saved automatically in this browser.</span>
+      </div>
+    </section>
+    <footer class="page-footer">Student Record Manager <span aria-hidden="true">·</span> Works offline, right in your browser</footer>
+  </main>
+</body>
+</html>
