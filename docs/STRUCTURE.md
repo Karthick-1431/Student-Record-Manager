@@ -3,7 +3,7 @@
 ## Folder and file tree
 
 ```text
-web-version/
+Student-Record-Manager/
 ├── index.html
 ├── css/
 │   └── style.css

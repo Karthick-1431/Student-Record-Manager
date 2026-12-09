@@ -32,9 +32,9 @@ Add your screenshots here:
 
 ## Run locally
 
-1. Open the `web-version` folder.
+1. Open the project or cloned repository folder (the folder containing this `README.md`).
 2. Double-click `index.html` to open it in a modern browser.
-3. Alternatively, open the folder in Visual Studio Code and use the Live Server extension.
+3. Alternatively, open the project folder in Visual Studio Code and use the Live Server extension.
 
 The app is static. Local browser storage is scoped to the browser and the page's origin; use the same browser and address to see the same saved records.
 
@@ -51,7 +51,7 @@ The app is static. Local browser storage is scoped to the browser and the page's
 ## Folder structure
 
 ```text
-web-version/
+Student-Record-Manager/
 ├── index.html
 ├── css/
 │   └── style.css

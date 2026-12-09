@@ -2,7 +2,7 @@
 
 ## Static-site overview
 
-This project is made of static HTML, CSS, and JavaScript files. There is no backend or build step. Upload the contents of `web-version/` to a static host, keeping the `css/` and `js/` folders beside `index.html`.
+This project is made of static HTML, CSS, and JavaScript files. There is no backend or build step. The repository root contains `index.html`; deploy that root while keeping the `css/` and `js/` folders beside it.
 
 Each visitor's data stays in that visitor's own browser storage. Hosting does not create shared student records or a central database.
 
@@ -17,7 +17,7 @@ Each visitor's data stays in that visitor's own browser storage. Hosting does no
 ## Option A: GitHub Pages
 
 1. Sign in to GitHub and create a new repository. For a project site, use a name such as `student-record-manager`.
-2. Put the **contents** of `web-version/` at the repository root, so `index.html` is at the top level.
+2. Keep `index.html`, `README.md`, `css/`, `js/`, and `docs/` at the repository root.
 3. Initialize Git and push the files using the commands in [Basic Git commands](#basic-git-commands).
 4. In the repository, open **Settings → Pages**.
 5. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and the `/ (root)` folder, then save.
@@ -33,7 +33,7 @@ For a user site repository named `YOUR-USERNAME.github.io`, the URL is usually `
 
 1. Sign in to Netlify and open the team dashboard.
 2. Choose **Add new site** / **Deploy manually** (the exact label can vary).
-3. Drag the `web-version/` folder, or a ZIP containing its contents, into the deploy area.
+3. Drag the project root folder, or a ZIP containing its contents, into the deploy area.
 4. Netlify publishes the site and gives it a `*.netlify.app` address. Open that URL and test the app.
 
 ### Git-based deploy
@@ -41,21 +41,21 @@ For a user site repository named `YOUR-USERNAME.github.io`, the URL is usually `
 1. Push the project to a GitHub, GitLab, or Bitbucket repository.
 2. In Netlify, choose **Add new site → Import an existing project** and connect the repository.
 3. Select the repository and branch.
-4. Set the publish directory to the folder containing `index.html` (for this repository layout, `web-version`). Leave the build command empty.
+4. Set the publish directory to the repository root containing `index.html`. Leave the build command empty.
 5. Deploy. Future pushes to the selected branch trigger a new deploy.
 
 ## Option C: Vercel
 
 1. Push the project to a GitHub repository.
 2. Sign in to Vercel and choose **Add New → Project**.
-3. Import the GitHub repository and select the correct root directory. Choose `web-version` if the project is in that subfolder.
+3. Import the GitHub repository and use the repository root as the project root.
 4. No build command or output directory is needed for plain static files; if asked, configure the project to serve the selected folder as static content.
 5. Click **Deploy**. Vercel provides a `*.vercel.app` URL.
 6. Verify that `index.html` opens and the stylesheet and script load.
 
 ## Basic Git commands
 
-Run these commands from the `web-version` directory. Replace the example remote with your repository URL:
+Run these commands from the project root (the folder containing `index.html`). Replace the example remote with your repository URL:
 
 ```bash
 git init
